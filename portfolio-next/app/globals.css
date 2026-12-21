@@ -4,19 +4,22 @@
   --font-sans: var(--font-space-grotesk), system-ui, sans-serif;
   --font-mono: var(--font-fira-code), "Fira Code", "JetBrains Mono", monospace;
 
-  --color-primary: #6366f1;
-  --color-secondary: #8b5cf6;
-  --color-accent: #06b6d4;
-  --color-bg: #030014;
-  --color-success: #4ade80;
-  --color-warning: #fbbf24;
-  --color-danger: #ef4444;
+  --color-primary: #7a2cf0;
+  --color-secondary: #b67cff;
+  --color-accent: #e64bd0;
+  --color-bg: #0e0326;
+  --color-success: #4cc9f7;
+  --color-warning: #ffb547;
+  --color-danger: #ff4d6d;
 }
 
-* {
-  box-sizing: border-box;
-  margin: 0;
-  padding: 0;
+/* In a layer: unlayered, this reset would beat every Tailwind spacing utility */
+@layer base {
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
 }
 
 html {
@@ -38,7 +41,7 @@ body {
 }
 
 ::-webkit-scrollbar-track {
-  background: rgba(15, 15, 35, 0.5);
+  background: rgba(24, 9, 56, 0.5);
 }
 
 ::-webkit-scrollbar-thumb {
@@ -52,7 +55,7 @@ body {
 
 /* Selection */
 ::selection {
-  background: rgba(99, 102, 241, 0.3);
+  background: rgba(154, 60, 255, 0.3);
   color: #fff;
 }
 
@@ -85,11 +88,11 @@ body {
 
   0%,
   100% {
-    box-shadow: 0 0 20px rgba(99, 102, 241, 0.5);
+    box-shadow: 0 0 20px rgba(154, 60, 255, 0.5);
   }
 
   50% {
-    box-shadow: 0 0 40px rgba(99, 102, 241, 0.8);
+    box-shadow: 0 0 40px rgba(154, 60, 255, 0.8);
   }
 }
 
@@ -103,14 +106,14 @@ body {
 
 /* Glass effect */
 .glass {
-  background: rgba(15, 15, 35, 0.7);
+  background: rgba(24, 9, 56, 0.7);
   backdrop-filter: blur(20px);
-  border: 1px solid rgba(99, 102, 241, 0.2);
+  border: 1px solid rgba(154, 60, 255, 0.2);
 }
 
 /* Gradient text */
 .gradient-text {
-  background: linear-gradient(135deg, #6366f1, #06b6d4, #8b5cf6);
+  background: linear-gradient(135deg, #7a2cf0, #e64bd0, #b67cff);
   background-size: 200% 200%;
   -webkit-background-clip: text;
   background-clip: text;

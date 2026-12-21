@@ -30,6 +30,13 @@ const LOGO = `
   ╚═╝     ╚═╝  ╚═╝╚═════╝ ╚═╝╚═╝  ╚═╝╚═╝  ╚═══╝
 `;
 
+// Violet to magenta, one step per row
+const LOGO_RAMP = ['124;92;255', '146;92;255', '168;98;255', '190;104;250', '212;110;242', '232;116;232'];
+const LOGO_COLORED = LOGO.split('\n')
+    .filter(Boolean)
+    .map((row, i) => `\x1b[38;2;${LOGO_RAMP[i]}m${row}`)
+    .join('\r\n');
+
 interface TerminalProps {
     className?: string;
 }
@@ -348,30 +355,30 @@ ${DIM}Follow the white rabbit. 🐰${RESET}
         const term = new XTerm({
             convertEol: true, // Convert \n to \r\n automatically
             theme: {
-                background: '#0a0a1a',
-                foreground: '#e0e0e0',
-                cursor: '#4ade80',
-                cursorAccent: '#0a0a1a',
-                selectionBackground: 'rgba(99, 102, 241, 0.3)',
-                black: '#1a1a2e',
-                red: '#ff5555',
-                green: '#4ade80',
-                yellow: '#fbbf24',
-                blue: '#60a5fa',
-                magenta: '#c084fc',
-                cyan: '#22d3ee',
-                white: '#e0e0e0',
-                brightBlack: '#6b7280',
-                brightRed: '#ff7777',
-                brightGreen: '#86efac',
-                brightYellow: '#fcd34d',
-                brightBlue: '#93c5fd',
-                brightMagenta: '#d8b4fe',
-                brightCyan: '#67e8f9',
+                background: '#12052e',
+                foreground: '#efe8ff',
+                cursor: '#d9a6ff',
+                cursorAccent: '#12052e',
+                selectionBackground: 'rgba(182, 124, 255, 0.35)',
+                black: '#1e0b45',
+                red: '#ff4d6d',
+                green: '#b67cff',
+                yellow: '#ffb547',
+                blue: '#8f7bff',
+                magenta: '#e67bea',
+                cyan: '#4cc9f7',
+                white: '#efe8ff',
+                brightBlack: '#8f7fb8',
+                brightRed: '#ff7d95',
+                brightGreen: '#d9a6ff',
+                brightYellow: '#ffd08a',
+                brightBlue: '#b3a5ff',
+                brightMagenta: '#f3b0f5',
+                brightCyan: '#8fdcff',
                 brightWhite: '#ffffff',
             },
             fontFamily: '"Fira Code", "JetBrains Mono", Menlo, Monaco, monospace',
-            fontSize: 14,
+            fontSize: window.innerWidth < 480 ? 11 : 14,   // the logo needs 48 columns
             lineHeight: 1.2,
             cursorBlink: true,
             cursorStyle: 'block',
@@ -391,7 +398,7 @@ ${DIM}Follow the white rabbit. 🐰${RESET}
 
         // Welcome message - bilingual
         term.writeln('');
-        term.writeln(`${CYAN}${LOGO}${RESET}`);
+        term.writeln(`${LOGO_COLORED}${RESET}\r\n`);
         term.writeln(`${WHITE}${BOLD}  Welcome to Fabián's SRE Terminal Portfolio${RESET}`);
         term.writeln(`${WHITE}${BOLD}  Bienvenido al Portfolio Terminal de Fabián${RESET}`);
         term.writeln('');
@@ -476,14 +483,14 @@ ${DIM}Follow the white rabbit. 🐰${RESET}
     }, [processCommand, writePrompt]);
 
     return (
-        <div className={`h-full w-full bg-[#0a0a1a] rounded-lg overflow-hidden border border-gray-700/30 ${className}`}>
-            <div className="flex items-center gap-2 px-4 py-2 bg-gradient-to-r from-[#1a1a2e] to-[#0f0f23] border-b border-gray-700/30">
+        <div className={`h-full w-full bg-[#12052e] rounded-lg overflow-hidden border border-purple-400/40 ${className}`}>
+            <div className="flex items-center gap-2 px-4 py-2 bg-gradient-to-r from-[#6a22e8] via-[#9a2ff2] to-[#b92be0] border-b border-purple-300/30">
                 <div className="flex gap-1.5">
                     <div className="w-3 h-3 rounded-full bg-red-500/80 hover:bg-red-500 transition-colors cursor-pointer" onClick={() => window.history.back()} />
                     <div className="w-3 h-3 rounded-full bg-yellow-500/80" />
                     <div className="w-3 h-3 rounded-full bg-green-500/80" />
                 </div>
-                <span className="text-xs text-gray-400 ml-2 font-mono">fabian@sre-portfolio ~ terminal</span>
+                <span className="text-xs text-white/90 ml-2 font-mono">fabian@sre-portfolio ~ terminal</span>
             </div>
             <div ref={terminalRef} className="h-[calc(100%-40px)] p-2" />
         </div>

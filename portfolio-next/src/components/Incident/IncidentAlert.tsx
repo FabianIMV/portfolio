@@ -39,7 +39,7 @@ export default function IncidentAlert() {
                     <motion.div
                         initial={{ scale: 0.8 }}
                         animate={{ scale: 1 }}
-                        className="bg-gradient-to-r from-green-900/90 to-emerald-900/90 backdrop-blur-xl border border-green-500/50 rounded-2xl p-6 shadow-2xl shadow-green-500/20"
+                        className="bg-gradient-to-r from-violet-900/90 to-purple-900/90 backdrop-blur-xl border border-purple-500/50 rounded-2xl p-6 shadow-2xl shadow-purple-500/20"
                     >
                         <div className="flex items-center gap-4">
                             <motion.div
@@ -51,9 +51,9 @@ export default function IncidentAlert() {
                                 🎉
                             </motion.div>
                             <div>
-                                <h3 className="text-xl font-bold text-green-400">Incident Resolved!</h3>
-                                <p className="text-green-300/70 text-sm">MTTR: {formatTime(timeElapsed)}</p>
-                                <p className="text-green-300/50 text-xs mt-1">
+                                <h3 className="text-xl font-bold text-purple-400">Incident Resolved!</h3>
+                                <p className="text-purple-300/70 text-sm">MTTR: {formatTime(timeElapsed)}</p>
+                                <p className="text-purple-300/50 text-xs mt-1">
                                     Total incidents resolved: {incidentsResolved}
                                 </p>
                             </div>
@@ -108,7 +108,7 @@ export default function IncidentAlert() {
                                     )}
                                     <button
                                         onClick={resolveIncident}
-                                        className="px-4 py-1.5 bg-green-500/20 hover:bg-green-500/30 border border-green-500/50 rounded-lg text-green-300 text-sm font-medium transition-all"
+                                        className="px-4 py-1.5 bg-purple-500/20 hover:bg-purple-500/30 border border-purple-500/50 rounded-lg text-purple-300 text-sm font-medium transition-all"
                                     >
                                         Resolve
                                     </button>

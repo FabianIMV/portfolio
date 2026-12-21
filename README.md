@@ -6,7 +6,7 @@ Personal portfolio of a Site Reliability Engineer, designed as a system running 
 
 ## Stack
 
-- **Site:** vanilla HTML, CSS and JavaScript. No framework, no build step, no runtime dependencies besides Google Fonts.
+- **Site:** vanilla HTML, CSS and JavaScript. No framework, no build step. The only runtime dependencies are Google Fonts and a vendored copy of three.js, loaded on demand for the black hole.
 - **Hosting:** GitHub Pages, deployed by a GitHub Actions workflow on every push to `main`.
 - **Terminal mode:** `portfolio-next/`, a Next.js + three.js (React Three Fiber) app exported as static files and linked from the footer.
 - **Chat assistant:** an AWS Lambda in `lambda/` that answers questions about my profile using Google Gemini.
@@ -25,6 +25,7 @@ Personal portfolio of a Site Reliability Engineer, designed as a system running 
 | Effect | Technique |
 |---|---|
 | Hero light beams and constellation | Canvas 2D with additive blending, capped at 30 fps, paused off-screen; they surge when the portrait takes a hit |
+| Black hole and particle portrait | three.js + GLSL in `void.js`. The scroll drives a 70k-particle 3D portrait into a black hole and back out as a call to action. Every pixel integrates a photon path around the mass, so the lensing is computed; resolution adapts to the GPU. Static banner without WebGL2 or with reduced motion |
 | Self-healing ASCII portrait | Canvas 2D + `requestAnimationFrame`, paused off-screen with IntersectionObserver |
 | Custom cursor, magnetic buttons | `pointermove` + `transform` |
 | Text decode | `requestAnimationFrame`, triggered by IntersectionObserver |
@@ -43,6 +44,8 @@ Personal portfolio of a Site Reliability Engineer, designed as a system running 
 ├── index.html            # single page: SEO metadata, icon sprite, all sections
 ├── styles.css, main.js   # base styles and interactivity (chat, terminal, Ctrl+K palette, i18n)
 ├── signal.css, signal.js # visual layer: ASCII portrait, cursor, decode, tilt
+├── void.js               # scroll-driven black hole (three.js + GLSL)
+├── vendor/three/         # three.js 0.182, minified, MIT
 ├── sounds.js             # synthesized UI sound effects + mute toggle
 ├── chatbot-config.js     # chat assistant API endpoint
 ├── portfolio-next/       # terminal mode (Next.js source + exported out/)

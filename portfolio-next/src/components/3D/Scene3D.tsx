@@ -27,7 +27,7 @@ function ParticleField() {
         }
     });
 
-    const color = incidentState === 'active' ? '#ff5555' : incidentState === 'investigating' ? '#fbbf24' : '#4ade80';
+    const color = incidentState === 'active' ? '#ff5555' : incidentState === 'investigating' ? '#fbbf24' : '#b67cff';
 
     return (
         <Points ref={pointsRef} positions={particlesPosition} stride={3}>
@@ -83,7 +83,7 @@ function DataStreams() {
                         8,
                         false
                     ]} />
-                    <meshBasicMaterial color="#22d3ee" opacity={0.3} transparent />
+                    <meshBasicMaterial color="#8f7bff" opacity={0.3} transparent />
                 </mesh>
             ))}
         </group>
@@ -95,10 +95,10 @@ function FloatingNodes() {
     const { incidentState } = usePortfolioStore();
 
     const nodes = useMemo(() => [
-        { position: [8, 5, -10] as [number, number, number], color: '#4ade80', label: 'K8s' },
+        { position: [8, 5, -10] as [number, number, number], color: '#b67cff', label: 'K8s' },
         { position: [-10, -3, -15] as [number, number, number], color: '#f97316', label: 'Datadog' },
         { position: [5, -8, -20] as [number, number, number], color: '#8b5cf6', label: 'Grafana' },
-        { position: [-6, 8, -12] as [number, number, number], color: '#06b6d4', label: 'Prometheus' },
+        { position: [-6, 8, -12] as [number, number, number], color: '#4cc9f7', label: 'Prometheus' },
         { position: [12, 0, -18] as [number, number, number], color: '#ec4899', label: 'AWS' },
     ], []);
 

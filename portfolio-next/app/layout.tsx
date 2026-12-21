@@ -40,7 +40,7 @@ export default function RootLayout({
   return (
     <html lang="en" className="dark">
       <body
-        className={`${spaceGrotesk.variable} ${firaCode.variable} antialiased font-sans bg-[#030014]`}
+        className={`${spaceGrotesk.variable} ${firaCode.variable} antialiased font-sans bg-[#0e0326]`}
       >
         {children}
       </body>
