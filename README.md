@@ -14,7 +14,7 @@ Personal portfolio of a Site Reliability Engineer, designed as a system running 
 ## Design
 
 - **Concept:** "system in production". A status bar HUD, deploy-style experience log, health and incident metrics, an SSH-style contact section and an alert stream.
-- **Design tokens:** CSS custom properties on `:root` in `styles.css`. `signal.css` loads afterwards and overrides them with the current look: ink black, bone text and a single acid accent (`#c8ff2e`).
+- **Design tokens:** CSS custom properties on `:root` in `styles.css`. `signal.css` loads afterwards and overrides them with the current look: deep violet night (`#0e0326`), diagonal light beams, a violet accent (`#b67cff`) and cyan for system status.
 - **Typography:** Geist (sans), Geist Mono (technical UI) and Instrument Serif (editorial headings).
 - **Theme:** dark only.
 - **Motion:** `prefers-reduced-motion` is respected in both CSS and JS, and pointer effects only run on devices with a fine pointer.
@@ -24,6 +24,7 @@ Personal portfolio of a Site Reliability Engineer, designed as a system running 
 
 | Effect | Technique |
 |---|---|
+| Hero light beams and constellation | Canvas 2D with additive blending, capped at 30 fps, paused off-screen; they surge when the portrait takes a hit |
 | Self-healing ASCII portrait | Canvas 2D + `requestAnimationFrame`, paused off-screen with IntersectionObserver |
 | Custom cursor, magnetic buttons | `pointermove` + `transform` |
 | Text decode | `requestAnimationFrame`, triggered by IntersectionObserver |

@@ -1,28 +1,33 @@
 /* ============================================
    SIGNAL — visual layer (loaded after styles.css)
-   Ink black, bone text, one acid accent.
+   Deep violet night, light beams, one violet accent
+   plus a small cyan for system status.
    ============================================ */
 
 :root {
-    --bg: #0a0a0b;
-    --bg-soft: #101012;
-    --panel: rgba(22, 22, 24, 0.66);
-    --panel-solid: #141416;
-    --border: rgba(239, 237, 230, 0.09);
-    --border-strong: rgba(239, 237, 230, 0.2);
-    --text: #efede6;
-    --text-dim: #a4a29b;
-    --text-faint: #66645e;
-    --green: #c8ff2e;
-    --green-dim: rgba(200, 255, 46, 0.1);
-    --cyan: #dcd9cf;
-    --cyan-dim: rgba(220, 217, 207, 0.08);
-    --purple: #c8ff2e;
-    --amber: #ffb020;
-    --amber-dim: rgba(255, 176, 32, 0.12);
-    --red: #ff4a2b;
-    --red-dim: rgba(255, 74, 43, 0.12);
-    --acid: #c8ff2e;
+    --bg: #0e0326;
+    --bg-soft: #170838;
+    --panel: rgba(27, 15, 52, 0.66);
+    --panel-solid: #180d2e;
+    --border: rgba(190, 150, 255, 0.14);
+    --border-strong: rgba(190, 150, 255, 0.32);
+    --text: #f6f2ff;
+    --text-dim: #cbbfe6;
+    --text-faint: #a08fc9;
+    --ink: #0d0620;
+    --accent: #b67cff;
+    --accent-hot: #d9a6ff;
+    --accent-deep: #7a2cf0;
+    --green: #b67cff;
+    --green-dim: rgba(182, 124, 255, 0.12);
+    --cyan: #4cc9f7;
+    --cyan-dim: rgba(76, 201, 247, 0.12);
+    --purple: #8b3dff;
+    --amber: #ffb547;
+    --amber-dim: rgba(255, 181, 71, 0.12);
+    --red: #ff4d6d;
+    --red-dim: rgba(255, 77, 109, 0.14);
+    --beam: linear-gradient(100deg, #6a22e8 0%, #9a2ff2 55%, #b92be0 100%);
     --mono: 'Geist Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
     --sans: 'Geist', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
     --serif: 'Instrument Serif', 'Times New Roman', serif;
@@ -36,12 +41,12 @@ body {
 }
 
 ::selection {
-    background: var(--acid);
-    color: #0a0a0b;
+    background: var(--accent);
+    color: var(--ink);
 }
 
 :focus-visible {
-    outline-color: var(--acid);
+    outline-color: var(--accent);
 }
 
 a {
@@ -55,8 +60,9 @@ a {
     z-index: 0;
     pointer-events: none;
     background:
-        radial-gradient(900px 600px at 78% 18%, rgba(200, 255, 46, 0.07), transparent 60%),
-        radial-gradient(rgba(239, 237, 230, 0.07) 1px, transparent 1.2px) 0 0 / 28px 28px;
+        radial-gradient(60vw 70vh at 100% 0%, rgba(150, 40, 255, 0.34), transparent 70%),
+        radial-gradient(55vw 70vh at 0% 100%, rgba(84, 40, 255, 0.28), transparent 70%),
+        radial-gradient(rgba(214, 190, 255, 0.12) 1px, transparent 1.2px) 0 0 / 28px 28px;
     -webkit-mask-image: linear-gradient(180deg, #000 0%, rgba(0, 0, 0, 0.55) 60%, rgba(0, 0, 0, 0.35) 100%);
     mask-image: linear-gradient(180deg, #000 0%, rgba(0, 0, 0, 0.55) 60%, rgba(0, 0, 0, 0.35) 100%);
 }
@@ -66,7 +72,7 @@ a {
     inset: -50%;
     z-index: 300;
     pointer-events: none;
-    opacity: 0.07;
+    opacity: 0.022;
     background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 1 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
     animation: sx-grain 1.2s steps(6) infinite;
 }
@@ -82,7 +88,7 @@ a {
 
 /* ---------- Status bar + nav ---------- */
 .system-status-bar {
-    background: rgba(10, 10, 11, 0.9);
+    background: rgba(14, 3, 38, 0.9);
     color: var(--text-faint);
     letter-spacing: 0.1em;
 }
@@ -99,7 +105,7 @@ a {
 
 .navbar,
 .navbar.scrolled {
-    background: rgba(10, 10, 11, 0.72);
+    background: rgba(14, 3, 38, 0.72);
     border-bottom: 1px solid var(--border);
 }
 
@@ -113,7 +119,7 @@ a {
 }
 
 .nav-logo-dot {
-    color: var(--acid);
+    color: var(--accent);
 }
 
 .nav-link {
@@ -128,7 +134,7 @@ a {
 
 .nav-link.active::after,
 .nav-link::after {
-    background: var(--acid) !important;
+    background: var(--accent) !important;
     box-shadow: none !important;
 }
 
@@ -140,8 +146,8 @@ a {
 }
 
 .nav-btn:hover {
-    border-color: var(--acid);
-    color: var(--acid);
+    border-color: var(--accent);
+    color: var(--accent);
 }
 
 /* Sound toggle: waves when on, a cross when muted */
@@ -161,29 +167,31 @@ a {
 }
 
 .btn-primary {
-    background: var(--acid);
-    color: #0a0a0b;
-    box-shadow: 0 0 0 0 rgba(200, 255, 46, 0.4);
+    background: var(--beam);
+    color: #fff;
+    box-shadow: 0 10px 40px -10px rgba(154, 60, 255, 0.75), inset 0 1px 0 rgba(255, 255, 255, 0.28);
 }
 
 .btn-primary:hover {
-    background: #d8ff66;
-    box-shadow: 0 10px 40px -8px rgba(200, 255, 46, 0.55);
+    background: var(--beam);
+    filter: brightness(1.12);
+    box-shadow: 0 14px 54px -8px rgba(182, 80, 255, 0.95), inset 0 1px 0 rgba(255, 255, 255, 0.4);
 }
 
 .btn-ghost {
-    background: transparent;
+    background: rgba(14, 3, 38, 0.55);
     border: 1px solid var(--border-strong);
     color: var(--text);
 }
 
 .btn-ghost:hover {
     border-color: var(--text);
-    background: rgba(239, 237, 230, 0.04);
+    background: rgba(214, 190, 255, 0.04);
 }
 
 /* ---------- HERO ---------- */
 .sx-hero {
+    position: relative;
     min-height: 100vh;
     min-height: 100svh;
     display: flex;
@@ -215,9 +223,9 @@ a {
 
 .sx-hero .status-badge {
     margin: 0;
-    background: transparent;
-    border: 1px solid rgba(200, 255, 46, 0.35);
-    color: var(--acid);
+    background: rgba(14, 3, 38, 0.62);
+    border: 1px solid rgba(182, 124, 255, 0.35);
+    color: var(--accent);
     font-family: var(--mono);
     font-size: 0.72rem;
     letter-spacing: 0.04em;
@@ -225,8 +233,8 @@ a {
 }
 
 .sx-hero .status-badge-dot {
-    background: var(--acid);
-    box-shadow: 0 0 10px var(--acid);
+    background: var(--accent);
+    box-shadow: 0 0 10px var(--accent);
 }
 
 .sx-kicker {
@@ -252,10 +260,11 @@ a {
 }
 
 .sx-kicker-loc svg {
-    color: var(--acid);
+    color: var(--accent);
 }
 
 .sx-name {
+    position: relative;
     display: flex;
     flex-direction: column;
     font-family: var(--sans);
@@ -265,6 +274,19 @@ a {
     letter-spacing: -0.065em;
     color: var(--text);
     margin: 4px 0 6px -0.04em;
+}
+
+.sx-name::before {
+    /* Static glow: a filter on the animated gradient would repaint every frame */
+    content: '';
+    position: absolute;
+    z-index: -1;
+    left: 2%;
+    bottom: -12%;
+    width: 4.4em;
+    height: 1.25em;
+    background: radial-gradient(closest-side, rgba(140, 50, 255, 0.38), transparent);
+    pointer-events: none;
 }
 
 .sx-name-a {
@@ -279,16 +301,15 @@ a {
     letter-spacing: -0.03em;
     padding-left: 0.42em;
     color: transparent;
-    -webkit-text-stroke: 1px rgba(239, 237, 230, 0.6);
-    background: linear-gradient(100deg, var(--text) 0%, var(--text) 40%, var(--acid) 50%, var(--text) 60%, var(--text) 100%) 0 0 / 300% 100%;
+    background: linear-gradient(100deg, #8f4dff 0%, #c78bff 28%, #f3e2ff 44%, #fff 50%, #f3e2ff 56%, #c78bff 72%, #8f4dff 100%) 0 0 / 300% 100%;
     -webkit-background-clip: text;
     background-clip: text;
     animation: sx-sheen 7s ease-in-out infinite;
 }
 
 .sx-name-dot {
-    color: var(--acid);
-    -webkit-text-fill-color: var(--acid);
+    color: var(--accent);
+    -webkit-text-fill-color: var(--accent);
 }
 
 @keyframes sx-sheen {
@@ -309,7 +330,7 @@ a {
 
 .sx-hero .typing-prompt,
 .sx-hero .typing-cursor {
-    color: var(--acid);
+    color: var(--accent);
 }
 
 .sx-hero .typing-text {
@@ -349,21 +370,21 @@ a {
 
 .social-icon {
     border-radius: 999px;
-    background: transparent;
+    background: rgba(14, 3, 38, 0.62);
     border-color: var(--border-strong);
     color: var(--text-dim);
     transition: transform 0.25s cubic-bezier(0.2, 0.8, 0.2, 1), color 0.25s, border-color 0.25s;
 }
 
 .social-icon:hover {
-    color: #0a0a0b;
-    background: var(--acid);
-    border-color: var(--acid);
+    color: var(--ink);
+    background: var(--accent);
+    border-color: var(--accent);
     box-shadow: none;
 }
 
 .gh-stat {
-    background: transparent;
+    background: rgba(14, 3, 38, 0.62);
     border-color: var(--border);
     color: var(--text-dim);
 }
@@ -375,17 +396,27 @@ a {
     min-width: 0;
 }
 
+.sx-portrait::before {
+    /* Halo as a gradient: a blur this large in box-shadow shows raster tiles */
+    content: '';
+    position: absolute;
+    z-index: -1;
+    inset: -16% -22%;
+    background: radial-gradient(closest-side, rgba(160, 50, 255, 0.75) 30%, rgba(150, 45, 255, 0.32) 68%, transparent);
+    pointer-events: none;
+}
+
 .sx-portrait-frame {
     position: relative;
     width: 100%;
     aspect-ratio: 0.95;
     max-height: 72vh;
     margin-left: auto;
-    border: 1px solid var(--border);
+    border: 1px solid rgba(200, 140, 255, 0.45);
     background:
-        linear-gradient(rgba(239, 237, 230, 0.03) 1px, transparent 1px) 0 0 / 100% 7px,
-        radial-gradient(70% 60% at 50% 45%, rgba(200, 255, 46, 0.06), transparent 70%),
-        #0c0c0d;
+        linear-gradient(rgba(214, 190, 255, 0.03) 1px, transparent 1px) 0 0 / 100% 7px,
+        radial-gradient(62% 58% at 52% 48%, rgba(150, 50, 255, 0.42), transparent 72%),
+        rgba(22, 6, 58, 0.86);
     overflow: hidden;
     transition: border-color 0.3s, box-shadow 0.3s;
 }
@@ -422,7 +453,7 @@ a {
     position: absolute;
     width: 18px;
     height: 18px;
-    border: 0 solid var(--acid);
+    border: 0 solid var(--accent);
     z-index: 3;
     pointer-events: none;
     transition: border-color 0.25s, transform 0.3s;
@@ -456,8 +487,8 @@ a {
     font-weight: 500;
 }
 
-.sx-hud-top { top: 0; background: linear-gradient(180deg, #0c0c0d 40%, transparent); padding-bottom: 26px; }
-.sx-hud-bottom { bottom: 0; background: linear-gradient(0deg, #0c0c0d 40%, transparent); padding-top: 26px; }
+.sx-hud-top { top: 0; background: linear-gradient(180deg, rgba(22, 6, 58, 0.85) 40%, transparent); padding-bottom: 26px; }
+.sx-hud-bottom { bottom: 0; background: linear-gradient(0deg, rgba(22, 6, 58, 0.85) 40%, transparent); padding-top: 26px; }
 
 .sx-state {
     display: inline-flex;
@@ -469,18 +500,18 @@ a {
     width: 7px;
     height: 7px;
     border-radius: 50%;
-    background: var(--acid);
-    box-shadow: 0 0 8px var(--acid);
+    background: var(--accent);
+    box-shadow: 0 0 8px var(--accent);
 }
 
 .sx-state b {
-    color: var(--acid);
+    color: var(--accent);
 }
 
 /* Incident states */
 .sx-portrait.is-degraded .sx-portrait-frame {
-    border-color: rgba(255, 74, 43, 0.55);
-    box-shadow: 0 0 0 1px rgba(255, 74, 43, 0.2), 0 0 80px -20px rgba(255, 74, 43, 0.45);
+    border-color: rgba(255, 77, 109, 0.55);
+    box-shadow: 0 0 0 1px rgba(255, 77, 109, 0.2), 0 0 80px -20px rgba(255, 77, 109, 0.45);
 }
 
 .sx-portrait.is-degraded .sx-corner {
@@ -509,8 +540,8 @@ a {
 }
 
 .sx-portrait.is-healed .sx-portrait-frame {
-    border-color: var(--acid);
-    box-shadow: 0 0 0 1px rgba(200, 255, 46, 0.25), 0 0 90px -20px rgba(200, 255, 46, 0.5);
+    border-color: var(--accent);
+    box-shadow: 0 0 0 1px rgba(182, 124, 255, 0.25), 0 0 90px -20px rgba(182, 124, 255, 0.5);
 }
 
 .sx-portrait.is-healed .sx-corner {
@@ -528,7 +559,7 @@ a {
 
 .sx-portrait-hint em {
     font-style: normal;
-    color: var(--acid);
+    color: var(--accent);
 }
 
 .sx-hint-touch { display: none; }
@@ -538,11 +569,9 @@ a {
 /* ---------- Marquee ---------- */
 .sx-marquee {
     margin-top: 56px;
-    border-top: 1px solid var(--border);
-    border-bottom: 1px solid var(--border);
+    background: linear-gradient(90deg, #4a1fe0, #8a22f5 45%, #c22fe6 80%, #e64bd0);
+    box-shadow: 0 0 70px rgba(154, 50, 255, 0.6);
     overflow: hidden;
-    -webkit-mask-image: linear-gradient(90deg, transparent, #000 10%, #000 90%, transparent);
-    mask-image: linear-gradient(90deg, transparent, #000 10%, #000 90%, transparent);
 }
 
 .sx-marquee-track {
@@ -581,7 +610,7 @@ a {
     width: 7px;
     height: 7px;
     margin-left: 34px;
-    background: var(--acid);
+    background: var(--accent);
     transform: rotate(45deg);
     flex: none;
 }
@@ -686,7 +715,7 @@ main {
 }
 
 .section-eyebrow {
-    color: var(--acid);
+    color: var(--accent);
     font-size: 0.75rem;
     opacity: 1;
 }
@@ -714,7 +743,7 @@ main {
 /* ---------- Cards: flat, hairline, 3D tilt ---------- */
 .card,
 .deploy-entry {
-    background: rgba(18, 18, 20, 0.7);
+    background: rgba(38, 14, 84, 0.55);
     border: 1px solid var(--border);
     border-radius: var(--radius);
     backdrop-filter: none;
@@ -741,7 +770,7 @@ main {
 }
 
 .card::before {
-    background: radial-gradient(380px circle at var(--mx, 50%) var(--my, 0%), rgba(200, 255, 46, 0.09), transparent 50%);
+    background: radial-gradient(380px circle at var(--mx, 50%) var(--my, 0%), rgba(182, 124, 255, 0.09), transparent 50%);
 }
 
 .card::after {
@@ -751,7 +780,7 @@ main {
     top: 0;
     height: 2px;
     width: 0;
-    background: var(--acid);
+    background: var(--accent);
     transition: width 0.45s cubic-bezier(0.2, 0.8, 0.2, 1);
 }
 
@@ -765,9 +794,9 @@ main {
 }
 
 .badge-status {
-    color: var(--acid);
+    color: var(--accent);
     background: transparent;
-    border-color: rgba(200, 255, 46, 0.35);
+    border-color: rgba(182, 124, 255, 0.35);
     border-radius: 3px;
 }
 
@@ -787,9 +816,9 @@ main {
 }
 
 .project-card:hover .project-icon {
-    background: var(--acid) !important;
-    border-color: var(--acid);
-    color: #0a0a0b !important;
+    background: var(--accent) !important;
+    border-color: var(--accent);
+    color: var(--ink) !important;
 }
 
 .project-link {
@@ -799,9 +828,9 @@ main {
 }
 
 .project-link:hover {
-    color: #0a0a0b;
-    background: var(--acid);
-    border-color: var(--acid);
+    color: var(--ink);
+    background: var(--accent);
+    border-color: var(--accent);
 }
 
 .tag {
@@ -813,8 +842,8 @@ main {
 }
 
 .tag-hl {
-    border-color: rgba(200, 255, 46, 0.4) !important;
-    color: var(--acid) !important;
+    border-color: rgba(182, 124, 255, 0.4) !important;
+    color: var(--accent) !important;
 }
 
 /* ---------- Experience ---------- */
@@ -835,8 +864,8 @@ main {
 }
 
 .deploy-entry.active::before {
-    background: var(--acid);
-    box-shadow: 0 0 18px rgba(200, 255, 46, 0.6);
+    background: var(--accent);
+    box-shadow: 0 0 18px rgba(182, 124, 255, 0.6);
 }
 
 .deploy-entry.stable::before {
@@ -855,7 +884,7 @@ main {
 }
 
 .deploy-version {
-    color: var(--acid);
+    color: var(--accent);
 }
 
 .sub-project {
@@ -870,7 +899,7 @@ main {
 
 /* ---------- Skills gauges ---------- */
 .gauge-bar {
-    background: rgba(239, 237, 230, 0.06);
+    background: rgba(214, 190, 255, 0.06);
     border-radius: 0;
     height: 4px;
 }
@@ -884,7 +913,7 @@ main {
 }
 
 .gauge:hover .gauge-fill {
-    background: var(--acid) !important;
+    background: var(--accent) !important;
 }
 
 .gauge-name {
@@ -896,19 +925,19 @@ main {
 }
 
 .cert-item svg {
-    color: var(--acid);
+    color: var(--accent);
 }
 
 .cert-state.ok {
-    color: var(--acid);
+    color: var(--accent);
     background: transparent;
-    border-color: rgba(200, 255, 46, 0.35);
+    border-color: rgba(182, 124, 255, 0.35);
 }
 
 .education-icon {
     background: transparent;
     border: 1px solid var(--border-strong);
-    color: var(--acid);
+    color: var(--accent);
 }
 
 /* ---------- Mini projects / dashboards ---------- */
@@ -923,19 +952,19 @@ main {
 
 .mini-project:hover,
 .dash-link:hover {
-    background: var(--acid);
-    border-color: var(--acid);
-    color: #0a0a0b;
+    background: var(--accent);
+    border-color: var(--accent);
+    color: var(--ink);
 }
 
 .mini-project:hover small {
-    color: #0a0a0b;
+    color: var(--ink);
 }
 
 /* ---------- Contact ---------- */
 .ssh-connect,
 .alert-stream {
-    background: #0e0e10;
+    background: #10081f;
     border-color: var(--border);
     border-radius: var(--radius);
 }
@@ -943,12 +972,12 @@ main {
 .ssh-prompt,
 .ssh-success,
 .ssh-channel-num {
-    color: var(--acid);
+    color: var(--accent);
 }
 
 .ssh-channel:hover {
-    background: rgba(200, 255, 46, 0.06);
-    border-color: rgba(200, 255, 46, 0.3);
+    background: rgba(182, 124, 255, 0.06);
+    border-color: rgba(182, 124, 255, 0.3);
 }
 
 /* ---------- Footer ---------- */
@@ -957,31 +986,27 @@ main {
     background: transparent;
 }
 
-.footer-prompt {
-    color: var(--acid);
-}
-
 /* ---------- Floating chat button ---------- */
 .chat-fab {
-    background: var(--acid);
-    color: #0a0a0b;
+    background: var(--beam);
+    color: #fff;
     animation: none;
-    box-shadow: 0 12px 40px -10px rgba(200, 255, 46, 0.55);
+    box-shadow: 0 12px 40px -10px rgba(182, 124, 255, 0.55);
 }
 
 .chat-fab:hover {
-    box-shadow: 0 16px 50px -8px rgba(200, 255, 46, 0.7);
+    box-shadow: 0 16px 50px -8px rgba(182, 124, 255, 0.7);
 }
 
 .chat-bubble-user,
 .chat-send {
-    background: var(--acid) !important;
-    color: #0a0a0b !important;
+    background: #7a2cf0 !important;
+    color: #fff !important;
 }
 
 /* ---------- Scroll progress ---------- */
 .scroll-progress {
-    background: var(--acid) !important;
+    background: var(--accent) !important;
     box-shadow: none !important;
 }
 
@@ -994,7 +1019,6 @@ main {
     pointer-events: none;
     opacity: 0;
     transition: opacity 0.3s;
-    mix-blend-mode: difference;
 }
 
 .sx-cursor.on {
@@ -1007,8 +1031,9 @@ main {
     top: -18px;
     width: 36px;
     height: 36px;
-    border: 1px solid #fff;
+    border: 1px solid var(--accent-hot);
     border-radius: 50%;
+    box-shadow: 0 0 18px rgba(182, 124, 255, 0.45);
     transition: transform 0.25s cubic-bezier(0.2, 0.8, 0.2, 1), background 0.25s;
 }
 
@@ -1029,7 +1054,7 @@ main {
 .sx-cursor[data-mode='link'] .sx-cursor-ring,
 .sx-cursor[data-mode='btn'] .sx-cursor-ring {
     transform: scale(1.6);
-    background: #fff;
+    background: rgba(214, 160, 255, 0.2);
 }
 
 .sx-cursor[data-mode='portrait'] .sx-cursor-ring {
@@ -1039,6 +1064,136 @@ main {
 
 .sx-cursor.down .sx-cursor-ring {
     transform: scale(0.7);
+}
+
+/* ---------- Beams: hero canvas and violet light through the page ---------- */
+.sx-beams {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+}
+
+.sx-hero > :not(.sx-beams) {
+    position: relative;
+    z-index: 1;
+}
+
+/* Soft dark pool so the copy stays readable over the beams */
+.sx-hero-copy {
+    position: relative;
+}
+
+.sx-hero-copy::before {
+    content: '';
+    position: absolute;
+    inset: -8% -12% -8% -20%;
+    z-index: -1;
+    background: radial-gradient(closest-side, rgba(14, 3, 38, 0.72), transparent);
+    pointer-events: none;
+}
+
+/* Each section gets its own shard of light, alternating sides */
+main > .section {
+    overflow: hidden;
+    overflow: clip;
+}
+
+main > .section:not(.sx-hero)::after {
+    content: '';
+    position: absolute;
+    z-index: -1;
+    top: -20px;
+    right: -40px;
+    width: min(820px, 70%);
+    height: 380px;
+    background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 900 420' preserveAspectRatio='none'%3E%3Cdefs%3E%3ClinearGradient id='a'%3E%3Cstop stop-color='%235a4bff' stop-opacity='0'/%3E%3Cstop offset='.55' stop-color='%237a2cf0' stop-opacity='.5'/%3E%3Cstop offset='.9' stop-color='%23d08cff' stop-opacity='.95'/%3E%3Cstop offset='1' stop-color='%23d08cff' stop-opacity='0'/%3E%3C/linearGradient%3E%3Cfilter id='b' x='-10%25' y='-60%25' width='120%25' height='220%25'%3E%3CfeGaussianBlur stdDeviation='16'/%3E%3C/filter%3E%3C/defs%3E%3Cg fill='url(%23a)'%3E%3Cpath filter='url(%23b)' opacity='.75' d='M120 370L880 40L900 90L400 300Z'/%3E%3Cpath d='M60 392L520 196L512 186L890 34L640 158L650 166Z'/%3E%3Cpath opacity='.7' d='M300 330L640 184L634 176L860 92L700 170Z'/%3E%3Cpath opacity='.55' d='M420 236L890 62L560 190Z'/%3E%3Cpath opacity='.8' d='M200 316L560 160L210 309Z'/%3E%3Cpath opacity='.6' d='M520 280L820 150L530 270Z'/%3E%3C/g%3E%3C/svg%3E") center / 100% 100% no-repeat;
+    opacity: 1;
+    pointer-events: none;
+}
+
+main > .section:nth-of-type(even):not(.sx-hero)::after {
+    right: auto;
+    left: -120px;
+    opacity: 0.8;
+}
+
+/* Section rule that ends in a heartbeat */
+.section-inner::before {
+    border-top: 0;
+    padding-top: 44px;
+    background:
+        url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='150' height='36' fill='none' stroke='%23b67cff' stroke-width='1.6' stroke-linejoin='round'%3E%3Cpath d='M0 18h44l6-7 6 7h9l5 5 9-21 10 32 7-16h10l5-5 6 5h33'/%3E%3C/svg%3E") right top / 150px 36px no-repeat,
+        linear-gradient(90deg, rgba(182, 124, 255, 0.12), rgba(182, 124, 255, 0.75)) left 17.2px / calc(100% - 150px) 1.6px no-repeat;
+}
+
+.section-title {
+    text-wrap: balance;
+    text-shadow: 0 0 60px rgba(154, 60, 255, 0.45);
+}
+
+.stat-number {
+    background: linear-gradient(160deg, #fff 10%, #d08cff 55%, #8f3dff 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+/* Cards catch the light along their edge */
+.card:hover,
+.deploy-entry:hover {
+    border-color: rgba(182, 124, 255, 0.55);
+    box-shadow: 0 24px 70px -30px rgba(140, 50, 255, 0.75);
+}
+
+.deploy-entry.active {
+    background: linear-gradient(105deg, rgba(132, 40, 255, 0.5), rgba(38, 14, 84, 0.55) 55%);
+}
+
+.gauge-fill,
+.gauge-cyan .gauge-fill,
+.gauge-amber .gauge-fill {
+    background: linear-gradient(90deg, #6a22e8, #b67cff 70%, #f0d2ff) !important;
+    box-shadow: 0 0 14px rgba(154, 60, 255, 0.55) !important;
+}
+
+/* System status reads in cyan, apart from the violet accent */
+.status-indicator,
+.sx-state b,
+.badge-status {
+    color: var(--cyan);
+}
+
+.status-dot,
+.sx-state i {
+    background: var(--cyan);
+    box-shadow: 0 0 10px var(--cyan);
+}
+
+.badge-status {
+    border-color: rgba(76, 201, 247, 0.4);
+}
+
+.scroll-progress {
+    background: linear-gradient(90deg, #6a22e8, var(--accent), #f0d2ff) !important;
+}
+
+@media (max-width: 980px) {
+    main > .section:not(.sx-hero)::after {
+        width: 110%;
+        right: -30%;
+        height: 240px;
+    }
+}
+
+/* The stack band is the one solid field of color on the page */
+.sx-marquee-list li {
+    color: #fff;
+}
+
+.sx-marquee-list li::after {
+    background: rgba(255, 255, 255, 0.75);
 }
 
 /* ---------- Responsive ---------- */
@@ -1153,7 +1308,7 @@ main {
     .sx-marquee-list li {
         font-size: 1.25rem;
         padding: 8px 14px;
-        border: 1px solid var(--border);
+        border: 1px solid rgba(255, 255, 255, 0.45);
         border-radius: 999px;
     }
 

@@ -1,6 +1,6 @@
 // ============================================
 // SIGNAL — visual layer for the portfolio
-// Self-healing ASCII portrait, cursor, magnetic
+// Hero light beams, self-healing ASCII portrait, cursor, magnetic
 // buttons, text decode and card tilt.
 // Vanilla JS, no dependencies.
 // ============================================
@@ -16,6 +16,7 @@
 
     document.addEventListener('DOMContentLoaded', () => {
         document.documentElement.classList.add(finePointer ? 'sx-fine' : 'sx-touch');
+        initBeams();
         initHealingPortrait();
         initCursor();
         initMagnetic();
@@ -32,6 +33,203 @@
         const clone = list.cloneNode(true);
         clone.setAttribute('aria-hidden', 'true');
         track.appendChild(clone);
+    }
+
+    // ========================================
+    // HERO BEAMS
+    // Shards of violet light crossing the hero on a diagonal and a drifting
+    // constellation. One canvas, additive blending,
+    // capped at 30 fps and paused off-screen. A SEV-1 makes the beams surge.
+    // ========================================
+    let beamSurge = 0;
+
+    function initBeams() {
+        const canvas = $('#sxBeams');
+        const hero = canvas && canvas.parentElement;
+        const ctx = canvas && canvas.getContext && canvas.getContext('2d');
+        if (!ctx) return;
+
+        // Seeded so the composition is the same on every visit
+        let seed = 11;
+        const rnd = () => ((seed = (seed * 16807) % 2147483647) / 2147483647);
+
+        // y: offset across the beam (fraction of the spread), len: fraction of the diagonal
+        const HUES = [[132, 40, 255], [166, 50, 255], [206, 70, 255], [96, 60, 255], [240, 90, 236]];
+        const shards = Array.from({ length: 26 }, (_, i) => {
+            const core = i < 9;
+            return {
+                x: rnd() * 1.3 - 0.15,
+                y: (rnd() + rnd() - 1) * (core ? 0.42 : 1),
+                len: core ? 0.3 + rnd() * 0.4 : 0.1 + rnd() * 0.26,
+                h: core ? 9 + rnd() * 20 : 1.5 + rnd() * 7,
+                hue: HUES[(rnd() * HUES.length) | 0],
+                a: core ? 0.7 + rnd() * 0.3 : 0.45 + rnd() * 0.5,
+                v: 0.004 + rnd() * 0.012,
+                ph: rnd() * 6.28,
+                jag: 0.3 + rnd() * 0.4
+            };
+        });
+        const stars = Array.from({ length: 46 }, () => ({
+            x: rnd(), y: rnd(), r: 0.7 + rnd() * 1.3, vx: (rnd() - 0.5) * 0.006, vy: (rnd() - 0.5) * 0.006, ph: rnd() * 6.28
+        }));
+
+        let W = 0, H = 0, dpr = 1, running = false, visible = true, last = 0, seen = 0, gap = 16, wait = 31;
+        let mx = 0, my = 0, tx = 0, ty = 0;
+
+        function size() {
+            W = hero.clientWidth;
+            H = hero.clientHeight;
+            dpr = W < 700 ? Math.min(window.devicePixelRatio || 1, 1.5) : 1;   // soft shapes: no need for retina
+            canvas.width = Math.round(W * dpr);
+            canvas.height = Math.round(H * dpr);
+        }
+
+        // A shard is a long sliver that breaks once, like a bolt, with a hot core
+        function shard(x, y, len, h, hue, a, jag) {
+            const rgb = hue.join(',');
+            const g = ctx.createLinearGradient(x, 0, x + len, 0);
+            g.addColorStop(0, 'rgba(' + rgb + ',0)');
+            g.addColorStop(0.45, 'rgba(' + rgb + ',' + a * 0.75 + ')');
+            g.addColorStop(0.82, 'rgba(' + hue.map(c => Math.min(255, c + 55)).join(',') + ',' + a + ')');
+            g.addColorStop(1, 'rgba(' + rgb + ',0)');
+            ctx.fillStyle = g;
+            const b = x + len * jag;
+            ctx.beginPath();
+            ctx.moveTo(x, y);
+            ctx.lineTo(b + h * 1.6, y - h * 0.5);
+            ctx.lineTo(b + h * 0.4, y - h * 1.15);
+            ctx.lineTo(x + len, y - h * 0.65);
+            ctx.lineTo(b + len * 0.2, y + h * 0.35);
+            ctx.lineTo(b + len * 0.2 + h, y + h * 0.75);
+            ctx.closePath();
+            ctx.fill();
+        }
+
+        function draw(t) {
+            const s = t / 1000;
+            const small = W < 980;
+            mx += (tx - mx) * 0.05;
+            my += (ty - my) * 0.05;
+            beamSurge *= 0.965;
+
+            ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+            ctx.clearRect(0, 0, W, H);
+            ctx.globalCompositeOperation = 'lighter';
+
+            // Beam axis: enters at the lower left, leaves at the upper right
+            const ax = -W * 0.08, ay = small ? H * 0.62 : H * 0.98;
+            const bx = W * 1.08, by = small ? H * 0.04 : H * 0.03;
+            const L = Math.hypot(bx - ax, by - ay);
+            const spread = Math.min(H * 0.3, small ? 170 : 260);
+
+            ctx.save();
+            ctx.translate(ax + mx * 14, ay + my * 14);
+            ctx.rotate(Math.atan2(by - ay, bx - ax));
+
+            // Soft halo under the shards
+            for (let k = 0; k < 2; k++) {
+                const cx = L * (k ? 0.86 : 0.1), R = L * (k ? 0.36 : 0.26);
+                const g = ctx.createRadialGradient(0, 0, 0, 0, 0, R);
+                g.addColorStop(0, k ? 'rgba(156,40,255,0.62)' : 'rgba(96,50,255,0.5)');
+                g.addColorStop(1, 'rgba(90,20,200,0)');
+                ctx.save();
+                ctx.translate(cx, 0);
+                ctx.scale(1, 0.42);
+                ctx.fillStyle = g;
+                ctx.fillRect(-R, -R, R * 2, R * 2);
+                ctx.restore();
+            }
+
+            for (const b of shards) {
+                const span = 1.5;
+                const u = ((b.x + s * b.v + 0.25) % span + span) % span - 0.25;
+                const mid = u + b.len / 2;
+                // Quieter where the copy sits, and faded at both ends of the loop
+                const calm = 1 - 0.72 * Math.exp(-Math.pow((mid - 0.42) / 0.2, 2));
+                const edge = Math.max(0, Math.min(1, (u + 0.25) * 6, (1.25 - u) * 6));
+                const pulse = 0.82 + 0.18 * Math.sin(s * 0.9 + b.ph);
+                const a = Math.min(1, b.a * calm * edge * pulse * (1 + beamSurge * 0.7));
+                if (a < 0.01) continue;
+                const fan = 0.45 + 0.75 * Math.abs(mid - 0.35);   // narrow waist, open ends
+                const y = b.y * spread * fan + my * b.h * 0.6;
+                const h = b.h * (small ? 0.4 : 1) * (1 + beamSurge * 0.5);
+                shard(u * L, y, b.len * L, h * 2.6, b.hue, a * 0.2, b.jag);
+                shard(u * L, y, b.len * L, h, b.hue, a * 0.85, b.jag);
+                shard(u * L + b.len * L * 0.3, y - h * 0.4, b.len * L * 0.62, h * 0.16, [255, 190, 255], a, b.jag);
+            }
+            ctx.restore();
+
+            // Constellation
+            const link = small ? 90 : 150;
+            const pts = stars.map(p => [
+                (((p.x + s * p.vx) % 1 + 1) % 1) * W + mx * 22 * p.r,
+                (((p.y + s * p.vy) % 1 + 1) % 1) * H + my * 22 * p.r, p
+            ]);
+            ctx.lineWidth = 0.7;
+            for (let i = 0; i < pts.length; i++) {
+                const [x, y, p] = pts[i];
+                ctx.fillStyle = 'rgba(196,164,255,' + (0.4 + 0.3 * Math.sin(s * 1.3 + p.ph)) + ')';
+                ctx.beginPath();
+                ctx.arc(x, y, p.r, 0, 6.283);
+                ctx.fill();
+                for (let j = i + 1; j < pts.length; j++) {
+                    const d = Math.hypot(x - pts[j][0], y - pts[j][1]);
+                    if (d > link) continue;
+                    ctx.strokeStyle = 'rgba(150,110,255,' + (1 - d / link) * 0.28 + ')';
+                    ctx.beginPath();
+                    ctx.moveTo(x, y);
+                    ctx.lineTo(pts[j][0], pts[j][1]);
+                    ctx.stroke();
+                }
+            }
+
+            // Fade into the next section
+            const fade = ctx.createLinearGradient(0, H * 0.78, 0, H);
+            fade.addColorStop(0, 'rgba(0,0,0,0)');
+            fade.addColorStop(1, '#000');
+            ctx.globalCompositeOperation = 'destination-out';
+            ctx.fillStyle = fade;
+            ctx.fillRect(0, H * 0.78, W, H * 0.22);
+            ctx.globalCompositeOperation = 'source-over';
+        }
+
+        function loop(t) {
+            if (!running) return;
+            // On machines that cannot keep up, the beams slow down so the rest stays smooth
+            if (seen) gap += (Math.min(200, t - seen) - gap) * 0.04;
+            seen = t;
+            if (gap > 38) wait = 160;
+            if (t - last > wait) { last = t; draw(t); }
+            requestAnimationFrame(loop);
+        }
+        function sync() {
+            const go = visible && !document.hidden && !reduceMotion;
+            if (go && !running) { running = true; seen = 0; requestAnimationFrame(loop); }
+            if (!go) running = false;
+        }
+
+        size();
+        draw(4000);
+        if (reduceMotion) {
+            window.addEventListener('resize', () => { size(); draw(4000); });
+            return;
+        }
+        if ('ResizeObserver' in window) {
+            new ResizeObserver(() => {
+                if (Math.abs(hero.clientWidth - W) > 1 || Math.abs(hero.clientHeight - H) > 1) { size(); draw(performance.now()); }
+            }).observe(hero);
+        }
+        if ('IntersectionObserver' in window) {
+            new IntersectionObserver((e) => { visible = e[0].isIntersecting; sync(); }).observe(hero);
+        }
+        document.addEventListener('visibilitychange', sync);
+        if (finePointer) {
+            hero.addEventListener('pointermove', (e) => {
+                tx = e.clientX / W - 0.5;
+                ty = e.clientY / window.innerHeight - 0.5;
+            }, { passive: true });
+        }
+        sync();
     }
 
     // ========================================
@@ -61,7 +259,11 @@
 
         const RAMP = ' .:-=+*o#%@';
         const GLITCH = '01<>/\\{}[]#$%&*!?~^;ABCDEFKXZ';
-        const COLORS = ['#c8ff2e', '#f1efe8', '#ff4a2b'];   // healthy, healing, broken
+        // Healthy glyphs are lit like the hero beams: cool from the lower left,
+        // hot from the upper right. The last two rows are healing and broken.
+        const TONES = ['#4fd0ff', '#8f9dff', '#c08aff', '#eba6ff', '#ffffff'];
+        const COLORS = TONES.concat(['#ffffff', '#ff4d6d']);
+        const HEALING = TONES.length, BROKEN = TONES.length + 1;
         // Crops of the source photo (both drop the black band at the bottom):
         // desktop fills the frame with the head, mobile shows head + neck + chest
         const CROP = { x: 58, y: 0, w: 290, h: 330 };
@@ -69,10 +271,10 @@
 
         let W = 0, H = 0, dpr = 1, cellW = 0, cellH = 0, cols = 0, rows = 0;
         let atlas = null, slotW = 0, slotH = 0;
-        let n = 0, hx, hy, x, y, vx, vy, chr, alp, gch, delay;
+        let n = 0, hx, hy, x, y, vx, vy, chr, alp, gch, ton, delay;
         let pointer = { x: -9999, y: -9999, active: false, speed: 0 };
         let running = false, visible = true, started = 0, lastT = 0;
-        let smoothHealth = 100;
+        let smoothHealth = 100, booted = false;
         const incident = { state: 'healthy', start: 0, count: 0, calmSince: 0, healedAt: 0 };
 
         function loadFont() {
@@ -185,7 +387,7 @@
             hx = new Float32Array(n); hy = new Float32Array(n);
             x = new Float32Array(n); y = new Float32Array(n);
             vx = new Float32Array(n); vy = new Float32Array(n);
-            chr = new Uint8Array(n); gch = new Uint8Array(n);
+            chr = new Uint8Array(n); gch = new Uint8Array(n); ton = new Uint8Array(n);
             alp = new Float32Array(n); delay = new Float32Array(n);
 
             // Robust contrast stretch (5th..97th percentile)
@@ -200,7 +402,10 @@
                 hx[i] = offX + c * cellW;
                 hy[i] = offY + r * cellH;
                 chr[i] = Math.max(1, Math.min(RAMP.length - 1, Math.round(l * (RAMP.length - 1))));
-                alp[i] = 0.1 + 0.9 * l;
+                alp[i] = 0.5 + 0.5 * l;
+                const light = (c / cols) * 0.55 + (1 - r / rows) * 0.45;   // 0 lower left, 1 upper right
+                const tone = (light - 0.22) * 1.5 * 0.7 + l * 0.42;
+                ton[i] = Math.max(0, Math.min(TONES.length - 1, Math.round(tone * (TONES.length - 1))));
                 gch[i] = RAMP.length + ((Math.random() * GLITCH.length) | 0);
                 // Boot sequence: glyphs rain down column by column
                 x[i] = hx[i];
@@ -357,7 +562,11 @@
         }
 
         function updateIncident(health, t) {
-            if (t - started < 2600) return; // ignore the boot sequence
+            // Ignore the boot sequence: on slow devices the glyphs take longer to land
+            if (!booted) {
+                booted = (t - started > 2600 && health > 99.5) || t - started > 9000;
+                return;
+            }
             const s = incident.state;
             if (health < 97.5 && (s === 'healthy' || s === 'healed')) {
                 incident.start = t;
@@ -383,6 +592,7 @@
         }
 
         function shockwave(px, py, power) {
+            beamSurge = Math.min(1, beamSurge + power / 30);   // the hero beams feel the hit
             const R = Math.max(W, H) * 0.42;
             for (let i = 0; i < n; i++) {
                 const dx = x[i] - px, dy = y[i] - py;
@@ -436,12 +646,12 @@
                 const off = Math.abs(ox) + Math.abs(oy);
                 if (elapsed > 2600) disp += Math.min(off, 60);
 
-                let glyph = chr[i], color = 0, a = alp[i];
+                let glyph = chr[i], color = ton[i], a = alp[i];
                 if (off > 2.5) {
                     // Displaced glyphs corrupt into noise and heat up
                     if (Math.random() < 0.18) gch[i] = RAMP.length + ((Math.random() * GLITCH.length) | 0);
                     glyph = gch[i];
-                    color = off > 26 ? 2 : 1;
+                    color = off > 26 ? BROKEN : HEALING;
                     a = Math.min(1, a + 0.35);
                 } else if (Math.abs(hy[i] - scanY) < 26) {
                     a = Math.min(1, a + 0.45 * (1 - Math.abs(hy[i] - scanY) / 26));
@@ -457,7 +667,7 @@
             const avg = n ? disp / n : 0;
             const health = Math.max(0, 100 - avg * 9);
             smoothHealth += (health - smoothHealth) * 0.25;
-            if (ui.health) ui.health.textContent = smoothHealth.toFixed(1);
+            if (ui.health) ui.health.textContent = (booted ? smoothHealth : 100).toFixed(1);
             updateIncident(smoothHealth, t);
             pointer.speed *= 0.9;
 
