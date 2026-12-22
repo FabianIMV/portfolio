@@ -19,20 +19,48 @@ function hasWebGL2() {
     try { return !!document.createElement('canvas').getContext('webgl2'); } catch (e) { return false; }
 }
 
-// Without WebGL2 or with reduced motion the section stays a plain, static banner
-if (section && canvas && !reduceMotion && hasWebGL2()) {
-    section.classList.add('is-live');
-    const near = new IntersectionObserver((entries) => {
-        if (!entries.some(e => e.isIntersecting)) return;
-        near.disconnect();
-        import('./vendor/three/three.module.min.js').then(run).catch((err) => {
-            console.warn('Void scene unavailable:', err);
-            section.classList.remove('is-live');
-        });
-    }, { rootMargin: '120% 0px' });
-    // Let the page itself finish loading first
-    if (document.readyState === 'complete') near.observe(section);
-    else window.addEventListener('load', () => near.observe(section), { once: true });
+const load = () => import('./vendor/three/three.module.min.js').then(run).catch((err) => {
+    console.warn('Void scene unavailable:', err);
+    section.classList.remove('is-live');
+});
+
+// Without WebGL2 the section stays a plain, static banner
+if (section && canvas && hasWebGL2()) {
+    if (reduceMotion) {
+        // Reduced motion: nothing moves until the visitor asks for it
+        const play = document.getElementById('voidPlay');
+        play.hidden = false;
+        play.addEventListener('click', () => {
+            play.hidden = true;
+            section.classList.add('is-live');
+            window.scrollTo({ top: section.offsetTop, behavior: 'instant' });
+            load();
+        }, { once: true });
+    } else {
+        section.classList.add('is-live');
+        const near = new IntersectionObserver((entries) => {
+            if (!entries.some(e => e.isIntersecting)) return;
+            near.disconnect();
+            load();
+        }, { rootMargin: '120% 0px' });
+        // Let the page itself finish loading first
+        if (document.readyState === 'complete') near.observe(section);
+        else window.addEventListener('load', () => near.observe(section), { once: true });
+    }
+}
+
+// Lower the resolution while frames are slow. Battery savers lock the page to
+// 30 fps: there, fewer pixels change nothing, so go back to full quality.
+function makeTuner() {
+    let start = 0, first = 0, steps = 0, locked = false;
+    const at30 = (ms) => ms > 30 && ms < 37;
+    return (gap, quality) => {
+        if (locked || gap <= 24) return quality;
+        if (!steps) { start = quality; first = gap; }
+        if (steps === 3 && at30(first) && at30(gap)) { locked = true; return start; }
+        steps++;
+        return Math.max(0.3, quality * 0.85);
+    };
 }
 
 // ---------- Shaders ----------
@@ -303,6 +331,7 @@ async function run(THREE) {
     const u = dust.uniforms, hu = hole.uniforms;
     const lines = Array.from(section.querySelectorAll('.sx-void-line'));
     const end = section.querySelector('.sx-void-end');
+    const tune = makeTuner();
     let W = 0, H = 0, dist = 16, quality = small ? 0.75 : 0.7, viewW = 1;
 
     function size() {
@@ -421,7 +450,7 @@ async function run(THREE) {
         // Trade resolution for smoothness on slower GPUs
         gap += (Math.min(120, dt * 1000) - gap) * 0.06;
         if (++frames > 40 && holding > 0.5) {
-            const next = gap > 24 ? Math.max(0.3, quality * 0.85) : quality;
+            const next = tune(gap, quality);
             if (next !== quality) { quality = next; target.setSize(Math.round(W * quality), Math.round(H * quality)); frames = 10; }
         }
         requestAnimationFrame(frame);

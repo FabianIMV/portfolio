@@ -25,7 +25,7 @@ Personal portfolio of a Site Reliability Engineer, designed as a system running 
 | Effect | Technique |
 |---|---|
 | Hero light beams and constellation | Canvas 2D with additive blending, capped at 30 fps, paused off-screen; they surge when the portrait takes a hit |
-| Black hole and particle portrait | three.js + GLSL in `void.js`. The scroll drives a 70k-particle 3D portrait into a black hole and back out as a call to action. Every pixel integrates a photon path around the mass, so the lensing is computed; resolution adapts to the GPU. Static banner without WebGL2 or with reduced motion |
+| Black hole and particle portrait | three.js + GLSL in `void.js`. The scroll drives a 70k-particle 3D portrait into a black hole and back out as a call to action. Every pixel integrates a photon path around the mass, so the lensing is computed; resolution adapts to the GPU. Static banner without WebGL2; with reduced motion it plays only on request |
 | Self-healing ASCII portrait | Canvas 2D + `requestAnimationFrame`, paused off-screen with IntersectionObserver |
 | Custom cursor, magnetic buttons | `pointermove` + `transform` |
 | Text decode | `requestAnimationFrame`, triggered by IntersectionObserver |

@@ -1225,6 +1225,47 @@ main > .section:nth-of-type(even):not(.sx-hero)::after {
     gap: 14px;
 }
 
+.sx-void-play {
+    display: inline-flex;
+    align-items: center;
+    gap: 16px;
+    margin-top: 34px;
+    padding: 12px 26px 12px 14px;
+    border: 1px solid rgba(214, 160, 255, 0.5);
+    border-radius: 999px;
+    background: rgba(38, 14, 84, 0.6);
+    color: var(--text);
+    text-align: left;
+}
+
+.sx-void-play[hidden] {
+    display: none;
+}
+
+.sx-void-play b,
+.sx-void-play small {
+    display: block;
+    line-height: 1.35;
+}
+
+.sx-void-play small {
+    color: var(--text-dim);
+    font-size: 0.8rem;
+}
+
+.sx-void-play:hover {
+    border-color: var(--accent-hot);
+    background: rgba(90, 30, 190, 0.6);
+}
+
+.sx-void-hole {
+    flex: none;
+    width: 46px;
+    height: 46px;
+    border-radius: 50%;
+    background: radial-gradient(circle, #07010f 38%, #fff 42%, #d08cff 50%, rgba(140, 50, 255, 0.55) 62%, transparent 72%);
+}
+
 .sx-void.is-live {
     height: 460vh;
     height: 460svh;
